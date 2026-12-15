@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.chandin.com.tw/sitemap.xml
