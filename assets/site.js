@@ -10,7 +10,10 @@ if (f && f.dataset.cdEndpoint) {
     const btn = f.querySelector('[type=submit], .s_website_form_send');
     if (btn) btn.disabled = true;
     try {
-      await fetch(f.dataset.cdEndpoint, { method: 'POST', mode: 'no-cors', body: new FormData(f) });
+      if (!f.reportValidity()) { if (btn) btn.disabled = false; return; }
+      const data = new URLSearchParams(new FormData(f));
+      data.set('page', location.href);
+      await fetch(f.dataset.cdEndpoint, { method: 'POST', mode: 'no-cors', body: data });
       location.href = '/contactus-thank-you';
     } catch (e) {
       alert('送出失敗，請改寄 hq@chandin.com 或來電，謝謝。');
